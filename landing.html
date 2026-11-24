@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinPlan — management reporting without the month-end rebuild</title>
+  <meta name="description" content="Actual, Plan, Estimate and Last Year by product in one clean view. Drop in a CSV, skip the spreadsheet rebuild. Runs in your browser.">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<!-- 1 · nav -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">FinPlan</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#" data-template class="arrow-link">CSV template</a>
+      <a class="btn black sm" href="index.html#/summary">Open live demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 2 · hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="display">Management reports that build themselves</h1>
+      <p class="lede">Plan, Actual, Estimate and Last Year by product, in one clean view. Drop in a CSV and skip the month-end spreadsheet rebuild.</p>
+      <div class="badges mono">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Runs in your browser</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Files never uploaded</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>CSV in, report out</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn black" href="index.html#/summary">Open the live demo</a>
+        <a class="btn" href="#" data-template>Download template</a>
+      </div>
+      <p class="reassure">The demo uses a fictional retailer. No sign-up, nothing to install.</p>
+
+      <!-- 3 · product artifact, drawn from the app's own calculations -->
+      <div class="artifact-wrap">
+        <div class="card artifact" aria-label="FinPlan summary screen">
+          <div class="artifact-main">
+            <div class="app-bar"><b>Executive Summary</b>
+              <span class="pillseg" aria-hidden="true"><span>Current month</span><span class="on">YTD</span><span>Full year</span></span></div>
+            <div class="metrics" id="h-metrics"></div>
+            <div class="chart-box">
+              <div class="legend"><span><i style="border-color:var(--c-act)"></i>Actual</span><span><i class="d" style="border-color:var(--c-plan)"></i>Plan</span><span><i class="d" style="border-color:var(--c-est)"></i>Estimate</span><span><i style="border-color:var(--c-ly)"></i>Last Year</span></div>
+              <div class="chart-host" id="h-chart"></div>
+            </div>
+            <table class="mini-table" id="h-table"></table>
+          </div>
+          <aside class="artifact-side">
+            <div class="panel-title"><i></i><span class="label">What stands out</span></div>
+            <div class="status" id="h-status"></div>
+            <div class="answer" id="h-answer"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · inputs strip -->
+  <section class="strip" aria-label="Works with">
+    <div class="wrap">
+      <p class="label">Imports the Excel and CSV files you already have</p>
+      <div class="strip-row"><span>Excel</span><span>Google Sheets</span><span>Accounting software</span><span>ERP</span><span>Point of sale</span><span>Data warehouse</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · before / after (no customer quotes: this is the problem, stated plainly) -->
+  <section id="how">
+    <div class="wrap">
+      <h2 class="h2">The month-end loop, replaced</h2>
+      <p class="lede">The same Plan versus Actual workbook, rebuilt by hand every month. FinPlan keeps the structure and does the rebuilding.</p>
+      <div class="two">
+        <figure class="card quote" style="margin:0">
+          <div class="glyph" aria-hidden="true"></div>
+          <blockquote>“Every month-end I rebuild the same workbook, then chase the numbers behind every gap.”</blockquote>
+          <figcaption class="who"><b>The old way</b><span class="mono" style="color:var(--soft)">Spreadsheets · copy, paste, VLOOKUP</span></figcaption>
+        </figure>
+        <figure class="card quote after" style="margin:0">
+          <div class="glyph" aria-hidden="true"></div>
+          <blockquote>“Pick the month, click the product that's off, and see if it was volume, price, mix or cost.”</blockquote>
+          <figcaption class="who"><b>With FinPlan</b><a class="arrow-link" href="index.html#/bridge">See the variance bridge</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · feature: every comparison -->
+  <section id="product">
+    <div class="wrap">
+      <h2 class="h2">Every comparison management asks for</h2>
+      <p class="lede">Actual, Plan, Estimate and Last Year, by current month, year to date or full year. No pivot tables.</p>
+      <div class="mock">
+        <div class="duo">
+          <div class="prompt-pill"><span>VIEW</span>Plan vs Actual by category, YTD</div>
+          <div class="card panel"><h3>Gross margin by month</h3><p class="sub">THB million</p><div class="chart-host" id="f-chart"></div></div>
+          <div class="card panel"><h3>Revenue by category</h3><p class="sub">Actual (black) against Plan (tan), YTD</p><div class="cats" id="f-cats"></div></div>
+        </div>
+        <div class="tiles">
+          <div class="card stat"><span class="label">Revenue vs last year</span><strong id="s-ly"></strong><p>Year to date, all products</p></div>
+          <div class="card stat"><span class="label">Revenue vs plan</span><strong id="s-plan"></strong><p>Year to date, all products</p></div>
+          <div class="card tbl-card"><table class="mini-table" id="f-table"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · questions -->
+  <section class="qs" aria-labelledby="qs-h">
+    <div class="wrap">
+      <h2 class="h2" id="qs-h">Ask why, not just what</h2>
+      <p class="lede">Go from the headline number to the product, the channel and the driver in a few clicks.</p>
+    </div>
+    <div class="qgrid" id="qgrid" aria-hidden="false"></div>
+  </section>
+
+  <!-- 8 · flow -->
+  <section>
+    <div class="wrap">
+      <h2 class="h2">From messy file to reconciled answer</h2>
+      <p class="lede">Map your columns once. The bridge adds up exactly, so the story holds when someone checks the maths.</p>
+      <div class="flow">
+        <div class="card">
+          <div class="head-row"><h3>Sales export</h3><span class="ok">Mapped</span></div>
+          <p style="color:var(--muted);font-size:14px">Columns are matched by name. Rename nothing, re-map anything.</p>
+<div class="code"><span class="k">Date</span>,<span class="k">SKU</span>,<span class="k">Qty</span>,<span class="k">Net Sales</span>,<span class="k">Cost</span>
+2026-01-15,A01,<span class="g">1200</span>,<span class="g">420000</span>,<span class="g">201600</span>
+2026-01-20,F01,<span class="g">380</span>,<span class="g">452000</span>,<span class="g">244000</span></div>
+          <div class="chips"><span class="chip plain">Actual</span><span class="chip plain">Plan</span><span class="chip plain">Last Year</span></div>
+        </div>
+        <div class="flow-arrow"><span>Map columns</span></div>
+        <div class="card">
+          <div class="head-row"><h3>Gross margin bridge</h3><span class="ok">Reconciled</span></div>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:8px">Plan to Actual, YTD · THB million</p>
+          <div class="chart-host" id="wf"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · privacy -->
+  <section id="privacy">
+    <div class="wrap">
+      <h2 class="h2">Your numbers stay on your computer</h2>
+      <p class="lede">FinPlan runs in your browser. Files are read on your device and never uploaded.</p>
+      <div class="cta-row"><a class="btn black" href="index.html#/data">Try it with a file</a><a class="btn" href="#faq">Read the FAQ</a></div>
+      <div class="two-panels">
+        <div class="card list-panel">
+          <div class="list-head mono">Privacy posture</div>
+          <div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg><div><b>Runs in your browser</b><small>Plain HTML and JavaScript, no server</small></div><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div class="row"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Files stay local</b><small>CSV files are read on your device, never sent anywhere</small></div><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/><path d="M3 3l18 18"/></svg><div><b>Works offline</b><small>Open the file; no internet needed</small></div><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div class="row"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><b>No account, no tracking</b><small>No sign-up and no analytics scripts</small></div><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg><div><b>Readable code</b><small>No build step; your team can inspect it</small></div><svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+        </div>
+        <div class="card list-panel">
+          <div class="list-head mono">Roadmap · not in v0.1</div>
+          <div class="row"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a7 7 0 0 1 4 6"/></svg><div><b>Teams and logins</b><small>Needs a hosted version with a database</small></div><span class="status-pill next">Next</span></div>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><div><b>Expense import</b><small>Staff, rent and other opex from CSV</small></div><span class="status-pill next">Next</span></div>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M4 5h9M9 3v2M6 9c1 3 4 6 7 7M13 9c-1 3-4 6-9 8M14 21l4-10 4 10M15.5 18h5"/></svg><div><b>Thai language</b><small>Labels and number formats</small></div><span class="status-pill later">Later</span></div>
+          <div class="row"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><div><b>Change log for plan edits</b><small>Who changed which cell, and when</small></div><span class="status-pill later">Later</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <span class="label">FAQ</span>
+      <details><summary>What files can I import?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Excel (.xlsx) or CSV, with one row per month and product (and optionally channel and region). Title rows above the headers are skipped, columns are matched by name, and you can re-map any of them. If a workbook has several sheets, you pick the one to load. Import each year separately and switch years from the Year selector; last year's Actual automatically becomes this year's Last Year. Every report table, and all of your data, can be exported to Excel with real numbers and formats.</p></details>
+      <details><summary>Does my data leave my computer?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>No. FinPlan runs entirely in your browser. Imported files and plan edits are kept in your browser's own storage and are never sent to a server.</p></details>
+      <details><summary>How is the Estimate calculated?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Closed periods use Actual. Open periods start from the Plan and are scaled by each product's volume, price and unit-cost attainment over the last three closed periods. You can overwrite any open month by hand.</p></details>
+      <details><summary>What does the variance bridge show?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>It splits the change in gross margin between any two scenarios into volume, mix, price and cost. The four effects add up exactly to the total change, for the whole company and for each product.</p></details>
+      <details><summary>Can I use my own products, categories and channels?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes. Products, categories, channels and regions all come from your data, so each business keeps its own structure. The retail demo is only a starting point.</p></details>
+      <details><summary>Can I change the Plan inside the app?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yes. Edit any product and month in the grid, or apply a percentage change to a whole category. Edits are stored as adjustments, so you can reset to the imported Plan at any time.</p></details>
+      <details><summary>Can several people use it at once?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>Not yet. Version 0.1 is a single-user tool. Shared data, logins and permissions need a hosted version, which is on the roadmap.</p></details>
+      <details><summary>Is the demo data real?<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><p>No. It is a fictional retailer with made-up products, generated so that every screen has something worth explaining. Import your own files to replace it.</p></details>
+    </div>
+  </section>
+
+  <!-- 12 · closing -->
+  <section>
+    <div class="wrap">
+      <h2 class="h2">Open the demo, then load your own file</h2>
+      <p class="lede">See the full report on sample data first. When it makes sense, import a CSV and watch your own numbers take its place.</p>
+      <div class="cta-row"><a class="btn black" href="index.html#/summary">Open the live demo</a><a class="btn" href="#" data-template>Download template</a></div>
+      <div class="crt-frame" aria-hidden="true">
+        <div class="crt">
+          <div class="top"><span>Full-year estimate</span><span id="crt-sub"></span></div>
+          <div class="big" id="crt-big"></div>
+          <div class="bars" id="crt-bars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 13 · footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top">FinPlan</a><p>Management reporting for finance teams: Plan, Actual, Estimate and Last Year in one place.</p></div>
+      <div><h4>Product</h4><ul>
+        <li><a href="index.html#/summary">Summary</a></li><li><a href="index.html#/products">Products</a></li><li><a href="index.html#/pnl">Profit &amp; Loss</a></li>
+        <li><a href="index.html#/bridge">Variance bridge</a></li><li><a href="index.html#/planning">Plan &amp; Estimate</a></li></ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="index.html#/summary">Live demo</a></li><li><a href="#" data-template>CSV template</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Project</h4><ul><li>Version 0.1</li><li><a href="#privacy">Privacy and roadmap</a></li></ul></div>
+    </div>
+    <p class="legal">© FinPlan. Demo build; the sample company is fictional.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/charts.js"></script>
+<script>
+/* Everything numeric on this page is computed from the app's own data and calculation code. */
+(function () {
+  const C = FP.calc, F = FP.fmt, S = FP.store.settings, h = FP.h;
+  const $ = (id) => document.getElementById(id);
+  const ytd = Array.from({ length: S.cutoff }, (_, i) => i + 1);
+  const all = Array.from({ length: 12 }, (_, i) => i + 1);
+  const tot = (s, m = ytd, f = {}) => C.total(s, m, f);
+  const gm = (a) => a.rev - a.cogs;
+  const rel = (v, b) => (b ? (v - b) / Math.abs(b) : null);
+  const cls = (v) => (v >= 0 ? 'pos' : 'neg');
+  const unit = F.unitLabel().replace('THB ', '');
+
+  function monthSeries(get) {
+    return FP.SCENARIO_ORDER.map((s) => {
+      const m = C.monthly(s, {});
+      return {
+        label: FP.SCENARIOS[s].label, color: FP.SCENARIOS[s].color, dash: s === 'EST' || s === 'PLAN',
+        values: all.map((p) => {
+          if ((s === 'ACT' && p > S.cutoff) || (s === 'EST' && p < S.cutoff)) return null;
+          return get(m[p]) || null;
+        }),
+      };
+    });
+  }
+  const labels = all.map((p) => C.monthLabel(p, true));
+  const marker = { index: S.cutoff - 1, label: 'Actuals to ' + C.monthLabel(S.cutoff, true) };
+
+  /* hero metrics */
+  const A = tot('ACT'), P = tot('PLAN'), LY = tot('LY');
+  const opex = (s) => C.opex(s, ytd).total;
+  const op = (s) => gm(tot(s)) - opex(s);
+  const metric = (label, v, base) => {
+    const r = rel(v, base);
+    return h('div', { class: 'metric' }, h('span', { class: 'label' }, label), h('strong', null, F.money(v)),
+      h('small', { class: cls(r) }, F.signedPct(r) + ' vs plan'));
+  };
+  $('h-metrics').append(metric('Revenue', A.rev, P.rev), metric('Gross margin', gm(A), gm(P)), metric('Operating profit', op('ACT'), op('PLAN')));
+
+  /* hero table: biggest movers against plan */
+  const byA = C.agg('ACT', ytd, {}, 'p'), byP = C.agg('PLAN', ytd, {}, 'p');
+  const movers = FP.data.products.map((p) => {
+    const a = (byA.get(p.id) || C.ZERO).rev, b = (byP.get(p.id) || C.ZERO).rev;
+    return { name: p.name, a, b, d: a - b, r: rel(a, b) };
+  }).sort((x, y) => y.d - x.d);
+  const six = movers.slice(0, 3).concat(movers.slice(-3));
+  $('h-table').append(
+    h('thead', null, h('tr', null, h('th', null, 'Product'), h('th', null, 'Actual'), h('th', null, 'Plan'), h('th', null, 'vs Plan'))),
+    h('tbody', null, six.map((m) => h('tr', null, h('td', null, m.name), h('td', null, F.money(m.a)), h('td', null, F.money(m.b)), h('td', { class: cls(m.d) }, F.signedPct(m.r))))));
+
+  /* hero side panel */
+  const gmp = (a) => gm(a) / a.rev;
+  const top = movers[0], low = movers[movers.length - 1];
+  $('h-status').textContent = 'Worked out from Plan, Actual, Estimate and Last Year';
+  $('h-answer').append(
+    h('p', null, 'Revenue is ', h('b', null, 'THB ' + F.money(A.rev) + ' ' + unit), ', ', Math.abs(rel(A.rev, P.rev) * 100).toFixed(1) + '% ' + (A.rev >= P.rev ? 'above' : 'below') + ' Plan and ', Math.abs(rel(A.rev, LY.rev) * 100).toFixed(1) + '% above last year.'),
+    h('p', null, 'Gross margin is ', h('b', null, F.pct(gmp(A))), ', ', F.ptsPlain(gmp(A) - gmp(P)) + (gmp(A) >= gmp(P) ? ' above' : ' below') + ' Plan.'),
+    h('p', null, h('b', null, top.name), ' leads Plan by THB ' + F.money(top.d) + ' ' + unit + '; ', h('b', null, low.name), ' is the biggest shortfall at THB ' + F.money(-low.d) + ' ' + unit + '.'),
+    h('p', null, 'Operating profit is ', h('b', null, Math.abs(rel(op('ACT'), op('PLAN')) * 100).toFixed(0) + '% ' + (op('ACT') >= op('PLAN') ? 'ahead of' : 'behind')), ' Plan, because operating expenses ran ' + (rel(opex('ACT'), opex('PLAN')) * 100).toFixed(1) + '% over.'),
+    h('div', { class: 'chips' }, h('span', { class: 'chip' }, 'Actual vs Plan'), h('span', { class: 'chip plain' }, 'YTD ' + C.monthLabel(S.cutoff)), h('span', { class: 'chip plain' }, 'THB ' + unit)));
+
+  /* feature 6 */
+  const cats = FP.data.categories;
+  const cA = C.agg('ACT', ytd, {}, 'cat'), cP = C.agg('PLAN', ytd, {}, 'cat'), cL = C.agg('LY', ytd, {}, 'cat');
+  const cE = C.agg('EST', all, {}, 'cat');
+  const cmax = Math.max(...cats.map((c) => Math.max((cA.get(c) || C.ZERO).rev, (cP.get(c) || C.ZERO).rev)));
+  $('f-cats').append(...cats.map((c) => {
+    const a = (cA.get(c) || C.ZERO).rev, p = (cP.get(c) || C.ZERO).rev;
+    return h('div', { class: 'cat-row' }, h('span', null, c),
+      h('div', { class: 'cat-bars' }, h('i', { class: 'a', style: { width: (a / cmax * 100) + '%' } }), h('i', { class: 'p', style: { width: (p / cmax * 100) + '%' } })),
+      h('span', { class: cls(a - p), style: { textAlign: 'right' } }, F.signedPct(rel(a, p))));
+  }));
+  const r1 = rel(A.rev, LY.rev), r2 = rel(A.rev, P.rev);
+  $('s-ly').textContent = F.signedPct(r1); $('s-ly').className = cls(r1);
+  $('s-plan').textContent = F.signedPct(r2); $('s-plan').className = cls(r2);
+  $('f-table').append(
+    h('thead', null, h('tr', null, ['Category', 'Actual', 'Plan', 'Last Year', 'Full-year est.', 'vs Plan'].map((t) => h('th', null, t)))),
+    h('tbody', null, cats.map((c) => {
+      const a = (cA.get(c) || C.ZERO).rev, p = (cP.get(c) || C.ZERO).rev;
+      return h('tr', null, h('td', null, c), h('td', null, F.money(a)), h('td', null, F.money(p)), h('td', null, F.money((cL.get(c) || C.ZERO).rev)), h('td', null, F.money((cE.get(c) || C.ZERO).rev)), h('td', { class: cls(a - p) }, F.signedPct(rel(a, p))));
+    })));
+
+  /* feature 7: question cards */
+  const Q = [
+    ['Margin', 'Why is gross margin below plan?'], ['Volume', 'Which products sold fewer units than planned?'], ['Price', 'Did discounting lift revenue but hurt margin?'],
+    ['Channel', 'Is online outgrowing the stores?'], ['Estimate', 'Where will we land for the full year?'],
+    ['Cost', 'Which product costs rose this year?'], ['Mix', 'Did the sales mix move toward lower-margin items?'],
+    ['Region', 'Which region is furthest behind plan?'], ['Plan', 'What if we raise prices 3% from next month?'],
+  ];
+  const hl = ['Product', 'Why did Runner Pro Shoes miss plan?'];
+  const card = (q, k) => h('div', { class: 'q' + (k ? ' hl' : '') }, h('span', { class: 'label' }, q[0]), q[1]);
+  $('qgrid').append(...Q.slice(0, 5).map((q) => card(q)), card(hl, true), ...Q.slice(5).map((q) => card(q)));
+
+  /* feature 8: real bridge */
+  const br = C.bridge(C.agg('PLAN', ytd, {}, 'p'), C.agg('ACT', ytd, {}, 'p')).totals;
+
+  /* closing: glowing full-year estimate */
+  const est = tot('EST', all);
+  $('crt-big').append(F.money(est.rev), h('small', null, 'THB ' + unit));
+  $('crt-sub').textContent = 'FY ' + S.reportYear + ' · demo data';
+  const em = C.monthly('EST', {}), emax = Math.max(...all.map((p) => em[p].rev));
+  $('crt-bars').append(...all.map((p) => h('i', { class: p > S.cutoff ? 'est' : '', style: { height: Math.round(em[p].rev / emax * 100) + '%' } })));
+
+  /* charts need real widths, so draw after layout and redraw when the width changes */
+  function drawCharts() {
+    FP.charts.line($('h-chart'), { series: monthSeries((a) => a.rev), labels, marker, title: 'Monthly revenue by scenario' });
+    FP.charts.line($('f-chart'), { series: monthSeries((a) => a.rev - a.cogs), labels, marker, title: 'Monthly gross margin by scenario' });
+    FP.charts.waterfall($('wf'), [
+      { label: 'Plan', value: br.gmBase, total: true }, { label: 'Volume', value: br.vol }, { label: 'Mix', value: br.mix },
+      { label: 'Price', value: br.price }, { label: 'Cost', value: br.cost }, { label: 'Actual', value: br.gmComp, total: true },
+    ]);
+  }
+  drawCharts();
+  let w = innerWidth, t;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; drawCharts(); } }, 200); });
+
+  /* template download, same layout as the Data screen's template */
+  document.querySelectorAll('[data-template]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const m = String(S.fiscalStart).padStart(2, '0');
+    FP.download('finplan-import-template.csv', FP.csv.stringify([
+      ['month', 'product_code', 'product_name', 'category', 'channel', 'region', 'units', 'revenue', 'cogs'],
+      [S.reportYear + '-' + m, 'A01', 'Classic Cotton Tee', 'Apparel', 'Store', 'Bangkok', 1200, 420000, 201600],
+      [S.reportYear + '-' + m, 'A01', 'Classic Cotton Tee', 'Apparel', 'Online', 'Central', 640, 215000, 107500],
+      [S.reportYear + '-' + m, 'F01', 'Canvas Sneakers', 'Footwear', 'Store', 'Bangkok', 380, 452000, 244000],
+    ]));
+  }));
+})();
+</script>
+</body>
+</html>
