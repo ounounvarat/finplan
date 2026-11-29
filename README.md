@@ -63,3 +63,7 @@ Every report table has **Export Excel** (numbers stay numbers; percentages are f
 - Opex lines are demo values; opex import is not built yet.
 - Excel import reads values only (formulas show their last saved result); `.xls` and password-protected files are not supported.
 - English only; amounts in THB; light theme only.
+
+## License
+
+Copyright 2026 Varatchaya S. All rights reserved. Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use, resale and redistribution as a product are not permitted without written permission.
