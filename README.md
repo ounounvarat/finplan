@@ -8,6 +8,10 @@ Data stays in the browser.
 - Development: open `index.html` (double-click), or serve the folder: `python3 -m http.server 8000`.
 - Single file to send or demo: `python3 tools/bundle.py` then open `dist/finplan.html`.
 
+## Docs
+- [Portfolio overview (PDF)](docs/FinPlan-overview.pdf)
+- [User guide (PDF)](docs/FinPlan-user-guide.pdf)
+
 ## Terms
 | Term | Meaning |
 |---|---|

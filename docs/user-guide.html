@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FinPlan user guide</title>
+<style>
+@page{size:A4;margin:14mm}
+body{font:10.5pt/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#1d1b19;margin:0}
+h1{font-size:28pt;margin:0 0 4px}
+h2{font-size:15pt;margin:0 0 4px}
+h3{font-size:11pt;margin:12px 0 2px}
+.sub{color:#b23a00;font:9pt monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+section{page-break-after:always}
+section:last-of-type{page-break-after:auto}
+figure{margin:8px auto;width:62%;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+figure img{width:100%;display:block}
+ul,ol{margin:4px 0 8px;padding-left:20px}
+table{border-collapse:collapse;width:100%;margin:6px 0}
+td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;vertical-align:top;font-size:10pt}
+th{background:#f5f1ec}
+code{background:#f5f1ec;padding:1px 4px;border-radius:3px;font-size:9.5pt}
+.note{background:#f5f1ec;border-left:3px solid #b23a00;padding:6px 10px;margin:8px 0}
+footer{font-size:8pt;color:#666;margin-top:10px}
+</style></head><body>
+
+<section>
+<h1>FinPlan user guide</h1>
+<div class="sub">Management reporting &amp; planning · v0.1 · by Varatchaya S.</div>
+<h2>What FinPlan does</h2>
+<p>FinPlan compares <b>Actual</b>, <b>Plan</b>, <b>Estimate</b> and <b>Last Year</b> by product, and explains the gap between them. It runs in your browser: nothing is uploaded, and your data stays on your device.</p>
+<h2>Opening the app</h2>
+<ul><li>Open <code>index.html</code>, or the single-file version <code>dist/finplan.html</code>, in any modern browser.</li>
+<li>The app starts with demo data for a fictional retail company, shown with a <b>DEMO DATA</b> badge.</li></ul>
+<h2>Terms</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>CM / YTD / FY</td><td>Current month / year to date / full year. Switch with the <b>Period</b> control at the top of each screen.</td></tr>
+<tr><td>ACT</td><td>Actual. Exists up to the <b>last closed period</b> (set in Settings).</td></tr>
+<tr><td>PLAN</td><td>Budget for all 12 periods.</td></tr>
+<tr><td>EST</td><td>Estimate. Actual for closed periods plus Plan for open periods, adjusted by each product's recent volume, price and unit-cost trends.</td></tr>
+<tr><td>LY</td><td>Last year's actuals.</td></tr>
+</table>
+<h2>The filter bar</h2>
+<p>Most screens have the same filters: <b>Period</b> (Current month, YTD, Full year), <b>Year</b>, <b>Month</b>, and <b>Category</b>, <b>Channel</b> and <b>Region</b>. Everything on the screen follows them. In the demo, <b>2026</b> has actuals to October and <b>2025</b> is a fully closed year.</p>
+<p>Green numbers are favourable and red are unfavourable. Costs are coloured the other way round, so higher cost shows red. Every table has <b>Export Excel</b>, and every screen has <b>Print</b>.</p>
+<h2>Quick start</h2>
+<ol><li>Start on <b>Summary</b> for the headline numbers.</li>
+<li>Go to <b>Products</b> to find which products drive the gap.</li>
+<li>Open <b>Variance Bridge</b> to see whether the gap is volume, mix, price or cost.</li>
+<li>Change the Plan on <b>Plan &amp; Estimate</b> and watch the Estimate update.</li>
+<li>Load your own numbers on <b>Data</b>.</li></ol>
+</section>
+
+<section>
+<h2>1 · Summary</h2>
+<figure><img src="img/summary.png"></figure>
+<ul>
+<li><b>KPI cards:</b> Revenue, Gross margin, GM %, Operating profit and Units sold, each against Plan and Last Year.</li>
+<li><b>What stands out:</b> sentences written from your numbers, such as the biggest margin gain and shortfall by product.</li>
+<li><b>Scenario comparison:</b> Actual, Plan, Estimate and Last Year side by side, with variances and percentages.</li></ul>
+<h2>2 · Products</h2>
+<figure><img src="img/products.png"></figure>
+<ul>
+<li>Products are grouped by category. Click a column header to sort, or a category row to collapse it.</li>
+<li>The <b>Measure</b> menu switches between revenue, units and margin. Use the search box to find a product.</li>
+<li>The <b>Trend</b> column is a small line of monthly actuals; the dashed orange part is the Estimate.</li>
+<li>Click a product to open a drawer with its detail.</li></ul>
+</section>
+
+<section>
+<h2>3 · Profit &amp; Loss</h2>
+<figure><img src="img/pnl.png"></figure>
+<ul>
+<li>Revenue, cost of goods sold, gross margin and gross margin %, then operating expenses down to operating profit and margin %.</li>
+<li>Each scenario is a column, with variances against Plan and against Last Year.</li>
+<li>Operating expense lines in the demo are example values.</li></ul>
+<h2>4 · Variance Bridge</h2>
+<figure><img src="img/bridge.png"></figure>
+<ul>
+<li>A waterfall chart that breaks the change in gross margin between two scenarios into <b>Volume</b>, <b>Mix</b>, <b>Price</b> and <b>Cost</b>.</li>
+<li>Choose the <b>From (base)</b> and <b>To (compare)</b> scenarios, for example Plan to Actual.</li>
+<li><b>Analyse mix by</b> sets what mix is measured across: product, category, channel or region.</li>
+<li>Green bars help margin; red bars hurt it. The four effects add up to the total change.</li></ul>
+</section>
+
+<section>
+<h2>5 · Plan &amp; Estimate</h2>
+<figure><img src="img/planning.png"></figure>
+<ul>
+<li>The grid shows each product by month. Use the <b>Plan / Estimate</b> and <b>Units / Revenue</b> switches to choose what you see and edit.</li>
+<li>Click a cell to edit it. Edits are saved in your browser, per year.</li>
+<li><b>Quick adjust</b> scales every product in a category over a range of periods by a units % and a price %. For the Estimate, closed periods are skipped.</li>
+<li><b>Reset edits</b> removes your changes for the selected year.</li></ul>
+<h2>6 · Data</h2>
+<figure><img src="img/data.png"></figure>
+<ol><li>Choose <b>Load this file as</b> (Actual, Plan or Last Year) and the <b>fiscal year</b>.</li>
+<li>Drop an Excel or CSV file on the box, or click to browse. Check or re-map the column names if asked.</li>
+<li>Review the <b>Data currently loaded</b> table. Imported Actuals also become next year's Last Year, and the last closed period is set to the last month in the file.</li></ol>
+<p>Required columns: <code>month, product_code, product_name, category, channel, region, units, revenue, cogs</code>. Month can be 1–12, a month name or a date. Use <b>.xlsx</b> or CSV; old <code>.xls</code> files are not supported. Rows from another year are skipped and reported.</p>
+<p>Use <b>Export &amp; templates</b> to download all data or an import template. <b>Remove all imports and edits</b> restores the demo.</p>
+</section>
+
+<section>
+<h2>7 · Settings</h2>
+<figure><img src="img/settings.png"></figure>
+<ul>
+<li><b>Company name, report year, fiscal year start</b> and <b>last closed period</b> set what counts as Actual and what is Estimate.</li>
+<li><b>Show amounts in</b> chooses the unit (for example THB million).</li>
+<li><b>Demo data</b> controls whether scenarios with no imported data are filled with demo values.</li>
+<li><b>Reset settings to defaults</b> does not remove imports or edits; use the Data screen for that.</li></ul>
+<h2>Tips</h2>
+<ul><li>Not sure why a number moved? Check the Variance Bridge first, then drill into Products.</li>
+<li>Browser storage holds imports and edits (about 5 MB). Clearing site data in the browser removes them, so export first.</li>
+<li>To share a single file, use <code>dist/finplan.html</code>.</li></ul>
+<h2>Known limits (v0.1)</h2>
+<ul><li>Single user, no login. English only, amounts in THB, light theme only.</li>
+<li>Excel import reads values only; password-protected files are not supported.</li>
+<li>Operating expense import is not built yet.</li></ul>
+<footer>© 2026 Varatchaya S. All rights reserved. Licensed under PolyForm Noncommercial 1.0.0.</footer>
+</section>
+</body></html>

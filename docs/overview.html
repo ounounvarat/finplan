@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FinPlan overview</title>
+<style>
+@page{size:A4;margin:12mm}
+body{font:10.5pt/1.45 -apple-system,Helvetica,Arial,sans-serif;color:#1d1b19;margin:0}
+h1{font-size:26pt;margin:0}
+.sub{color:#b23a00;font:9pt monospace;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 10px}
+p{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+figure{margin:0;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+figure img{width:100%;display:block}
+figcaption{font-size:8.5pt;padding:4px 8px;background:#f5f1ec}
+ul{margin:4px 0 8px;padding-left:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+h2{font-size:11pt;margin:8px 0 2px}
+footer{font-size:8pt;color:#666;margin-top:8px;border-top:1px solid #ddd;padding-top:6px}
+</style></head><body>
+<h1>FinPlan</h1>
+<div class="sub">Management reporting &amp; planning web app · Portfolio project by Varatchaya S.</div>
+<p>A browser app for finance teams that compares Actual, Plan, Estimate and Last Year by product, with a P&amp;L, a price/volume/mix/cost variance bridge, editable planning, and CSV/Excel import and export. It runs entirely in the browser: no server, no install, and the data stays on the user's device. Demo data is a fictional retail company.</p>
+<div class="grid">
+<figure><img src="img/summary.png"><figcaption>Executive Summary: KPIs vs Plan and Last Year, auto-written highlights</figcaption></figure>
+<figure><img src="img/products.png"><figcaption>Products: performance by product with drill-down</figcaption></figure>
+<figure><img src="img/pnl.png"><figcaption>Profit &amp; Loss across Actual, Plan, Estimate and Last Year</figcaption></figure>
+<figure><img src="img/bridge.png"><figcaption>Variance Bridge: volume, mix, price and cost effects</figcaption></figure>
+</div>
+<div class="cols"><div><h2>Features</h2><ul>
+<li>Period switch: current month, YTD, full year</li>
+<li>Filters by category, channel and region</li>
+<li>Estimate = actuals to date + Plan scaled by recent volume, price and unit-cost trends</li>
+<li>Editable Plan and Estimate grid with quick adjust</li></ul></div>
+<div><h2>Built with</h2><ul>
+<li>Vanilla JavaScript, HTML and CSS (no framework)</li>
+<li>Custom calculation engine and SVG charts</li>
+<li>Excel export, CSV import, single-file build script</li></ul></div></div>
+<footer>Source: github.com/ounounvarat/finplan · © 2026 Varatchaya S. All rights reserved. PolyForm Noncommercial 1.0.0.</footer>
+</body></html>
